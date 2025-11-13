@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FreeMeow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #0a84ff;
+      --muted: #6b6b6b;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
+      color: #111;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      margin: 0;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    .hero img {
+      width: auto;
+      max-height: 120px;
+      margin-bottom: 1.5rem;
+    }
+
+    .input-area {
+      max-width: 900px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.95);
+      border-radius: 50px;
+      padding: 0.6rem 1.25rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      transition: all 0.2s ease;
+    }
+
+    .input-area:hover {
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+
+    .form-control {
+      border-radius: 50px;
+      border: none;
+      height: 46px; /* slightly shorter */
+      font-size: 1rem;
+      padding: 0 1.2rem;
+      text-align: left; 
+      box-shadow: none !important;
+      outline: none !important;
+    }
+
+    .form-control::placeholder {
+      text-align: left; 
+      color: #9b9b9b;
+    }
+
+    .form-control:focus {
+      box-shadow: none !important; /* remove blue glow */
+      outline: none !important;
+      border: none !important;
+    }
+
+    .viewer {
+      max-width: 1400px; 
+      margin: 2.5rem auto 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(20,20,30,0.08);
+      background: #fff;
+    }
+
+    iframe {
+      width: 100%;
+      height: 85vh;
+      border: none;
+      display: block;
+    }
+
+    @media (max-width: 992px) {
+      .input-area {
+        padding: 0.5rem 1rem;
+      }
+
+      .form-control {
+        height: 42px;
+        font-size: 0.95rem;
+      }
+
+      .viewer {
+        max-width: 100%;
+      }
+
+      iframe {
+        height: 70vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <img src="https://i.ibb.co/qLBKvBSm/image-removebg-preview.png" alt="FreeMeow Cat" />
+  </header>
+
+  <main>
+    <div class="input-area">
+      <input id="linkInput" class="form-control" type="url" placeholder="Paste Medium article URL (e.g. https://medium.com/meow)">
+    </div>
+
+    <div class="viewer">
+      <iframe id="previewFrame" src="https://accessarticlenow.com/api/c/google?q=https://cyb3rc4t.medium.com/account-takeover-via-hidden-parameters-in-bbp-f65ce42ca96f" allowfullscreen sandbox="allow-scripts allow-same-origin"></iframe>
+    </div>
+  </main>
+
+  <script>
+    const input = document.getElementById('linkInput');
+    const frame = document.getElementById('previewFrame');
+
+    function buildWrappedUrl(userUrl) {
+      return 'https://accessarticlenow.com/api/c/google?q=' + encodeURIComponent(userUrl);
+    }
+
+    function isProbablyUrl(s) {
+      try {
+        const u = new URL(s);
+        return u.protocol === 'http:' || u.protocol === 'https:';
+      } catch (e) { return false; }
+    }
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const val = input.value.trim();
+        if (!val) return;
+
+        let final = val;
+        if (!val.toLowerCase().includes('accessarticlenow.com')) {
+          if (!isProbablyUrl(val)) final = 'https://' + val;
+          final = buildWrappedUrl(final);
+        }
+        frame.src = final;
+      }
+    });
+  </script>
+</body>
+</html>
